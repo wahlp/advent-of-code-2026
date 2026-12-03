@@ -28,13 +28,6 @@ def is_part_of_square_formation(
     c2 = (c3[0] + vector_c0_c1[0], c3[1] + vector_c0_c1[1])
     if c2 not in candidate_coords_for_c2_c3:
         return False
-    
-    # todo: consider searching for c3-c2 by enumerating remaining candidates 
-    # take each later-index point as a potential c3
-    # apply vector_c0_c1 to it and test for existence of c2
-    # the square exists if 
-    # 1. c2 exists and 
-    # 2. the resulting vector_c0_c3 == vector_c1_c2
 
     return True
 
@@ -46,6 +39,8 @@ def search(candidate_coords: list[tuple[int, int]], doing_part1: bool = False):
     # c3 - c2
     for i, c0 in enumerate(candidate_coords):
         for c1 in candidate_coords[i+1:]:
+            if c1[1] <= c0[1]:
+                continue
             is_valid = is_part_of_square_formation(candidate_coords[i+1:], doing_part1, c0, c1)
             if is_valid:
                 count += 1
